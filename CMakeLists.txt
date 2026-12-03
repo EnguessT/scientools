@@ -23,7 +23,10 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin/${CMAKE_SYSTEM_NAME}$
 find_package(BLAS REQUIRED)
 
 # Sources files
-set (SOURCES src/main.cpp)
+set (SOURCES 
+  src/main.cpp
+  include/lexer.hpp
+)
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
