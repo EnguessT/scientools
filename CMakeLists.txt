@@ -25,6 +25,7 @@ find_package(BLAS REQUIRED)
 # Sources files
 set (SOURCES 
   src/main.cpp
+  include/token.hpp
   include/lexer.hpp
 )
 

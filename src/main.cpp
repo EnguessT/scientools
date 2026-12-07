@@ -14,8 +14,9 @@ int main() {
     if(!line.empty()) {
       try {
         std::cout << line << '\n';
-        auto tokens = tokenize(line);
-        print_tokens(tokens);
+        Lexer lexer{line};
+        auto tokens = lexer.tokenize();
+        lexer.printTokens();
       } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << '\n';
       }
