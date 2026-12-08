@@ -27,6 +27,7 @@ set (SOURCES
   src/main.cpp
   include/token.hpp
   include/lexer.hpp
+  include/parser.hpp
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES})

@@ -43,7 +43,7 @@ class Lexer {
           m_column = 1;
         }
         else { 
-        ++m_column;
+         ++m_column;
         }
         ++m_index;
       }
@@ -230,34 +230,15 @@ namespace expr {
     AssignExpr(std::string n, ExprPtr r) : name(std::move(n)) , rhs(std::move(r)) {}
   };
 
-  struct AddExpr : Expr {
-    ExprPtr lhs, rhs;
-    AddExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct MulExpr : Expr {
-    ExprPtr lhs, rhs;
-    MulExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct SubExpr : Expr {
-    ExprPtr lhs, rhs;
-    SubExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct DivExpr : Expr {
-    ExprPtr lhs, rhs;
-    DivExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct ModExpr : Expr {
-    ExprPtr lhs, rhs;
-    ModExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct ExpoExpr : Expr {
-    ExprPtr lhs, rhs;
-    ExpoExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
+  struct BinaryExpr : Expr {
+    ExprPtr lhs;
+    ExprPtr operat; 
+    ExprPtr rhs;
+    BinaryExpr(ExprPtr l, ExprPtr op, ExprPtr r) 
+    : lhs(std::move(l))
+    ,operat(std::move(op))
+    , rhs(std::move(r)) 
+    {}
   };
 
   struct UnaryMinusExpr : Expr {
@@ -265,38 +246,17 @@ namespace expr {
     explicit UnaryMinusExpr(ExprPtr e) : operand(std::move(e)) {}
   };
 
+  struct UnaryExpr : Expr {
+    ExprPtr operat, operand;
+    UnaryExpr(ExprPtr op, ExprPtr operand) 
+    : operat(std::move(op))
+    , operand(std::move(operand))
+    {}
+  };
+
   struct UnaryPlusExpr : Expr {
     ExprPtr operand;
     explicit UnaryPlusExpr(ExprPtr e) : operand(std::move(e)) {}
-  };
-  struct GTExpr : Expr {
-    ExprPtr lhs, rhs;
-    GTExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct GEExpr : Expr {
-    ExprPtr lhs, rhs;
-    GEExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct EQExpr : Expr {
-    ExprPtr lhs, rhs;
-    EQExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct LTExpr : Expr {
-    ExprPtr lhs, rhs;
-    LTExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct LEExpr : Expr {
-    ExprPtr lhs, rhs;
-    LEExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
-  };
-
-  struct NEExpr : Expr {
-    ExprPtr lhs, rhs;
-    NEExpr(ExprPtr l, ExprPtr r) : lhs(std::move(l)), rhs(std::move(r)) {}
   };
 
   struct MatrixLiteralExpr : Expr {
