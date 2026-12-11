@@ -1,11 +1,14 @@
 #include <iostream>
 
 #include "lexer.hpp"
+#include "evaluation.hpp"
+#include "operations.hpp"
+
 
 int main() {
   
   std::cout << "interpreter running ... " << std::endl;
-  
+  Env env;
   // buffer input 
   std::string line {};
   std::cout << ">> " ;
@@ -13,10 +16,12 @@ int main() {
     if (line == "quit" || line == "exit") break;
     if(!line.empty()) {
       try {
-        std::cout << line << '\n';
         Lexer lexer{line};
         auto tokens = lexer.tokenize();
-        lexer.printTokens();
+        Parser parser(std::move(tokens));
+        auto ast = parser.parse();
+        mat::Value result = eval::evaluate(*ast, env);
+        ops::print_value(result);
       } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << '\n';
       }
