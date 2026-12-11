@@ -25,9 +25,13 @@ find_package(BLAS REQUIRED)
 # Sources files
 set (SOURCES 
   src/main.cpp
+  src/operations.cpp
   include/token.hpp
   include/lexer.hpp
   include/parser.hpp
+  include/matrix.hpp
+  include/operations.hpp
+  include/evaluation.hpp
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES})
@@ -36,7 +40,11 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 # Link libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE )
+target_link_libraries(${PROJECT_NAME} 
+    PRIVATE 
+    ${BLAS_LIBRARIES} 
+    m
+)
 
 # build options
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
