@@ -120,7 +120,7 @@ class Lexer {
         case '/' : pushToken(TokenType::SLASH, "/"); break;
         case '%' : pushToken(TokenType::MODULO, "%"); break;
         case '=' : if(matchCharacter('=')) {
-                      pushToken(TokenType::EQUAL, "==");
+                      pushToken(TokenType::EQ, "==");
                     } 
                     else {
                       pushToken(TokenType::ASSIGN, "=");
@@ -232,32 +232,24 @@ namespace expr {
 
   struct BinaryExpr : Expr {
     ExprPtr lhs;
-    ExprPtr operat; 
+    TokenType operation; 
     ExprPtr rhs;
-    BinaryExpr(ExprPtr l, ExprPtr op, ExprPtr r) 
+    BinaryExpr(ExprPtr l, TokenType op, ExprPtr r) 
     : lhs(std::move(l))
-    ,operat(std::move(op))
+    ,operation(op)
     , rhs(std::move(r)) 
     {}
   };
 
-  struct UnaryMinusExpr : Expr {
-    ExprPtr operand;
-    explicit UnaryMinusExpr(ExprPtr e) : operand(std::move(e)) {}
-  };
-
   struct UnaryExpr : Expr {
-    ExprPtr operat, operand;
-    UnaryExpr(ExprPtr op, ExprPtr operand) 
-    : operat(std::move(op))
+    TokenType operation;
+    ExprPtr operand;
+    UnaryExpr(TokenType op, ExprPtr operand) 
+    : operation(op)
     , operand(std::move(operand))
     {}
   };
 
-  struct UnaryPlusExpr : Expr {
-    ExprPtr operand;
-    explicit UnaryPlusExpr(ExprPtr e) : operand(std::move(e)) {}
-  };
 
   struct MatrixLiteralExpr : Expr {
     std::vector<std::vector<ExprPtr>> rows;

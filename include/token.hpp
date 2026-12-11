@@ -19,7 +19,7 @@ enum class TokenType : uint8_t {
   MODULO,
   ASSIGN,        // =
   CARET,         // ^
-  EQUAL,         // ==
+  EQ,         // ==
   LT,            // <
   GT,            // >
   LE,            // <=

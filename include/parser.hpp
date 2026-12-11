@@ -4,13 +4,13 @@
 #include <utility>
 
 #include "lexer.hpp"
-
+#include "token.hpp"
 
 class Parser {
   public:
     explicit Parser(std::vector<Token> toks) : m_tokens(std::move(toks)) {
       if(m_tokens.empty()) {
-        m_tokens.push_back({Token{1,1}, "", TokenType::Eof});
+        m_tokens.push_back(Token{CodeLocation{1,1}, "", TokenType::Eof});
       }
 
     }
@@ -32,7 +32,7 @@ class Parser {
 
     const Token& advance() { 
       const Token& tk = peek();
-      if(m_pos < m_tokens.size() {
+      if(m_pos < m_tokens.size()) {
           ++m_pos;
       }
       return tk; 
@@ -40,7 +40,7 @@ class Parser {
 
     // check if token types matche
     bool match(TokenType k) {
-      if(peek().type = k) { 
+      if(peek().type == k) { 
             ++m_pos;
             return true;
       }
@@ -50,6 +50,7 @@ class Parser {
   private:
     std::vector<Token> m_tokens;
     std::size_t m_pos {};
+  
 
     // helper methods
     expr::ExprPtr parseAssign() {
@@ -58,7 +59,7 @@ class Parser {
          m_tokens[m_pos +1].type == TokenType::ASSIGN ) {
         std::string name = advance().text;
         advance();
-        return std::make_unique<expr::AssignExpr>(std::move(name); parseAssign());
+        return std::make_unique<expr::AssignExpr>(std::move(name), parseAssign());
       }
       return parseEquality();
     }
@@ -84,12 +85,12 @@ class Parser {
       return lhs;
     }
     
-    expr::ExPtr parseAdd(){
+    expr::ExprPtr parseAdd(){
       expr::ExprPtr lhs = parseMul();
       while(peek().type == TokenType::PLUS || peek().type == TokenType::MINUS) {
           TokenType op = advance().type;
           expr::ExprPtr rhs = parseMul();
-          lhs = std::make_unique<expr::BinaryExpr>(std::move(expr),op, std::move(rhs));
+          lhs = std::make_unique<expr::BinaryExpr>(std::move(lhs), op, std::move(rhs));
       }
       return lhs;
     }
@@ -117,7 +118,7 @@ class Parser {
      }
     
     expr::ExprPtr parseUnary() {
-      if(peek().type == TokenType::PLUS || peek().type == Tokentype::MINUS) {
+      if(peek().type == TokenType::PLUS || peek().type == TokenType::MINUS) {
         TokenType op = advance().type;
         expr::ExprPtr operand = parseUnary();
         return std::make_unique<expr::UnaryExpr>(op, std::move(operand));
@@ -154,6 +155,7 @@ class Parser {
         default:
               throw std::runtime_error("Expected expression near '" + t.text + "'");
     }
+  }
 
     expr::ExprPtr parseMatrixLiteral() {
       auto matrix = std::make_unique<expr::MatrixLiteralExpr>();
@@ -176,13 +178,11 @@ class Parser {
           continue;
         }
         if(match(TokenType::RBRACKET)) {break;}
-        throw std::runtime_error("Expected ',' or ';' in matrix literal")
+        throw std::runtime_error("Expected ',' or ';' in matrix literal");
       }
       
       return matrix;
     }
 };
-
-#endif
 
 #endif
